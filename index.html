@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" id="meta-theme" content="#F2EFE6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-YewNGfu3qVvyCJZnUqMRZA=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
-<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-AeNK5Bc7SKefgB/RvcExIw=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<script nonce="AeNK5Bc7SKefgB/RvcExIw==">
 /* WEB-24（2026-11-14）：主题必须在首帧前定。原实现只在文档末尾的内联 IIFE 里调 applyTheme，
    实测 deploy/index.html 中该脚本起始于第 3,191,118 / 3,232,185 字节（98.7%），
    深色偏好用户要等整篇文档解析完才翻转 → 首屏整页浅色闪烁。
    此处提前读同一份 localStorage 键（cam-theme）与系统偏好，只做属性设置，不依赖任何库。
-   必须写成无属性的裸 <script nonce="YewNGfu3qVvyCJZnUqMRZA==">：build_standalone 的 CSP nonce 重写只匹配 <script nonce="YewNGfu3qVvyCJZnUqMRZA==">，
+   必须写成无属性的裸 <script nonce="AeNK5Bc7SKefgB/RvcExIw==">：build_standalone 的 CSP nonce 重写只匹配 <script nonce="AeNK5Bc7SKefgB/RvcExIw==">，
    带属性会被漏加 nonce，随后被 CSP 静默拦下（且构建断言会直接失败）。 */
 (function(){try{
   var t=localStorage.getItem("cam-theme");
@@ -326,6 +326,234 @@ body.js .view.active{display:block}
   .rep-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .bench-row{grid-template-columns:64px 48px minmax(0,1fr) 72px;gap:6px}
 }
+
+
+/* ============================================================
+   编辑式档案流视觉层 —— 对齐部署产物真实 DOM 类名
+   层级只由字号 / 字重 / 留白承担；无卡片、无深色面板、
+   无符号前缀、无满屏橙；橙色仅导航激活一处锚点。
+   ============================================================ */
+:root{--bg:#f5f3ee;--paper:#f5f3ee;--cream:#f5f3ee;--ink:#151511;--ink2:#3c3b34;
+ --charcoal:#151511;--muted:#8b887d;--line:#dcd8cd;--line-strong:#c9c4b6;
+ --accent-ink:#8a5300;--accent:#ff8b00;--panel:#151511;--panel-ink:#f5f3ee;
+ --panel-muted:#a9a69d;--panel-line:rgba(255,255,255,.16)}
+html[data-theme="dark"]{--bg:#10110f;--paper:#10110f;--cream:#10110f;--ink:#f2f1ea;--ink2:#c9c7bd;
+ --charcoal:#f2f1ea;--muted:#818079;--line:#2e2f2a;--line-strong:#464840;
+ --accent-ink:#ff9f2e;--panel:#161714;--panel-ink:#f2f1ea;--panel-muted:#9d9b93}
+html{background:var(--bg)}body{background:var(--bg);color:var(--charcoal);font-size:15px;line-height:1.7}
+#progress{background:var(--ink2)}
+.wrap{max-width:1040px}
+
+/* 报头：深色面板 -> 纯文字 */
+.masthead{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.mast-inner{max-width:1040px;padding:44px clamp(20px,4vw,48px) 0}
+.mast-top{border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.14em;padding-bottom:11px}
+.mast-top .kick{color:var(--muted)}
+.mast-title{font-size:clamp(30px,4.8vw,50px);line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--ink);margin:16px 0 0}
+.navbar{margin-top:18px}.navbar a{color:var(--muted);font-size:13.5px;padding:11px 20px 11px 0}
+.navbar a:hover{color:var(--ink)}.navbar a.active{color:var(--ink);font-weight:700}
+.navbar a.active::after{width:22px;height:2px;background:var(--accent-ink)}
+
+/* 筛选栏 */
+.filterbar{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.filterbar input,.filterbar select{background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:0}
+.filterbar input:focus,.filterbar select:focus{border-color:var(--ink)}
+
+/* 头条 */
+.hot-grid{display:block}
+.hero-lead{background:none;color:var(--ink);padding:28px 0;border-bottom:1px solid var(--line);min-height:auto;border-radius:0;overflow:visible}
+.hero-lead .hl-kick{color:var(--muted);font-size:12px;letter-spacing:.08em}
+.hero-lead .h-title{color:var(--ink);font-size:clamp(27px,4vw,44px);line-height:1.14;letter-spacing:-.03em;font-weight:800;margin:12px 0}
+.hero-lead .meta span,.hero-lead .h-foot{color:var(--muted);font-size:12px}
+.hero-lead .h-foot a,.hero-lead .src a{color:var(--ink2)!important}
+.hero-lead .h-foot div[style*="color"]{color:var(--ink2)!important}
+.hero-lead .src[style*="color"]{color:var(--muted)!important}
+.hero-side{padding:8px 0 24px}.hot-mini{padding:12px 0;border-top:1px solid var(--line)}
+.hot-mini .hm-num{color:var(--muted)}.hot-mini .h-title{font-size:16px;color:var(--ink2)}
+
+/* 新品条目流：340px 卡片墙 -> 单列编辑流 */
+.grid{display:block;border:none}
+.item{border:none;border-bottom:1px solid var(--line);background:none;padding:30px 0;display:block;transition:none}
+.item.feature,.item[class*="item--"]{background:none!important;border-left:none!important}
+.item:hover{outline:none;background:none;z-index:auto}
+.item .meta{gap:12px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.item .meta .dt,.item .meta .wk,.item .meta .brand{color:var(--ink2);font-weight:500}
+.item .meta .conf{color:var(--muted)}
+.item .meta .new-badge{color:var(--muted);background:none;border:1px solid var(--line);padding:0 5px;font-size:9px}
+.item h3{font-size:clamp(22px,3.1vw,36px);line-height:1.17;letter-spacing:-.028em;font-weight:800;margin:0 0 12px;max-width:26ch}
+.item .desc{font-size:15px;line-height:1.8;color:var(--ink2);max-width:66ch;margin:0}
+.item .price{font-family:var(--sans);font-size:13px;color:var(--ink);font-weight:600}
+.item .src{font-size:11.5px;color:var(--muted)}
+.item .desc-toggle{background:none;border:1px solid var(--line-strong);color:var(--ink);font-size:11px;padding:5px 10px;border-radius:0}
+.item .desc-toggle:hover{border-color:var(--ink)}
+
+/* 侧栏 */
+.side{position:static;gap:30px}.side .sblock{border-top:1px solid var(--line);padding-top:12px}
+.side .sblock h4{color:var(--ink);font-size:14px}.monnav a{color:var(--ink2);border-bottom:1px solid var(--line);padding:8px 0}
+.bc-banner,.pending-banner{background:none;color:var(--ink);border:1px solid var(--line);padding:12px 14px}
+.bc-banner .lab{color:var(--muted)}
+
+/* 品牌目录：格子铺 -> 文字索引流（关键修复：对齐 brand-grid/dir-group/bc-social） */
+.dir-jump{background:none;border:1px solid var(--line);padding:10px 12px}
+.dj-chip{background:none;border:1px solid var(--line-strong);color:var(--ink2);border-radius:0;padding:5px 10px;font-size:12px}
+.dj-toggle{color:var(--muted)}
+.dir-jump-sub,.dir-jump .dj-sub{border-top:1px solid var(--line)}
+.dir-group{border-top:1px solid var(--line);margin-top:44px;padding-top:14px}
+.dir-group:first-child{margin-top:0}
+.dir-group h3{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px}
+.dir-group h3 .n{color:var(--muted);font-size:14px;font-weight:400;margin-left:10px}
+.brand-grid{display:block;border:none}
+.dir-card{border:none;border-bottom:1px solid var(--line);background:none;padding:16px 0}
+.dir-card:hover{background:none}
+.dir-card .bc-name{color:var(--ink);font-size:16px;font-weight:700;letter-spacing:-.01em}
+.dir-card .bc-en{color:var(--muted);font-size:12px;margin-left:8px}
+.dir-card .bc-count{color:var(--muted);font-size:11px}
+.dir-card .note{color:var(--ink2);font-size:13px!important;line-height:1.7;margin:6px 0 8px!important;max-width:66ch}
+.dir-card .aka{color:var(--muted);font-size:12px}
+.dir-card .bc-social{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.dir-card .bc-social a{font-family:var(--mono);font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);padding:1px 0}
+.dir-card .bc-social a:hover{color:var(--ink)}
+.dir-card .bc-go{font-size:11px;gap:14px;margin-top:6px}
+.dir-card .bc-go a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* 财报 */
+.rep-grid{display:block}
+.rep-card{border:none;border-bottom:1px solid var(--line);background:none;margin-left:0;padding:28px 0}
+.rep-card.assoc{background:none}
+.rep-card h3,.rep-card .rep-co{color:var(--ink);font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em}
+.rep-card .rep-fy,.rep-card .fy{color:var(--muted)}
+.rep-mv,.rep-row-metrics{color:var(--ink)}.rep-seg,.rep-segnote,.sig-read{color:var(--ink2)}
+.sig-tag{color:var(--muted)}.rep-more{background:none;border:1px solid var(--line-strong);color:var(--ink);border-radius:0}
+.bench-row{border-bottom:1px solid var(--line)}.bench-co{color:var(--ink2)}
+
+/* 归档 */
+.month-h{color:var(--ink);font-size:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.archive .item{padding:22px 0}
+.foot{background:none;color:var(--muted);border-top:1px solid var(--line);margin-top:48px}
+.foot .fn{color:var(--ink2)}.foot div[style*="color"]{color:var(--muted)!important}
+
+@media(max-width:760px){
+ .mast-inner{padding:32px 20px 0}.mast-title{font-size:clamp(28px,7vw,40px)}
+ .item{padding:24px 0}.item h3{font-size:clamp(20px,5.6vw,30px);max-width:none}
+ .navbar a{padding:10px 14px 10px 0}.hero-lead .h-title{font-size:clamp(24px,6vw,34px)}
+ .dir-card{padding:14px 0}.foot{padding:28px 20px}
+}
+
+
+/* ============================================================
+   颜色层（2026-12-01）：按 K&F CONCEPT deck 令牌收敛。
+   橙 #ff8b00 只做锚点；墨黑 / 纸白 / 灰承载全部结构。
+   去掉所有标题前的短横符号，避免仪表盘式贴皮。
+   ============================================================ */
+:root{
+  --bg:#FAFAF7;--paper:#FFFFFF;--cream:#FAFAF7;--ink:#111111;--ink2:#3D3D3D;
+  --charcoal:#111111;--muted:#6B6B6B;--line:#E6E6E6;--line-strong:#BDBDBD;
+  --accent:#ff8b00;--accent-ink:#8a5300;--accent-soft:rgba(255,139,0,.10);
+  --panel:#111111;--panel-ink:#FFFFFF;--panel-muted:#8C8C8C;--panel-line:rgba(255,255,255,.18);
+}
+html[data-theme="dark"]{
+  --bg:#151715;--paper:#1B1D1A;--cream:#151715;--ink:#F2F1EA;--ink2:#C9C7BD;
+  --charcoal:#F2F1EA;--muted:#9A978E;--line:#343630;--line-strong:#50534B;
+  --accent:#ff8b00;--accent-ink:#ff8b00;--accent-soft:rgba(255,139,0,.16);
+  --panel:#111111;--panel-ink:#FFFFFF;--panel-muted:#9A978E;--panel-line:rgba(255,255,255,.16);
+}
+html,body{background:var(--bg)}
+body{color:var(--charcoal)}
+
+/* 报头：唯一的深色封面带 */
+.masthead{background:var(--panel);color:var(--panel-ink);border-bottom:3px solid var(--accent)}
+.mast-top{color:var(--panel-muted);border-bottom:1px solid var(--panel-line)}
+.mast-top .kick{color:var(--accent)}
+.mast-title{color:var(--panel-ink)}
+.navbar a{color:var(--panel-muted)}
+.navbar a:hover,.navbar a.active{color:var(--panel-ink)}
+.navbar a.active::after{background:var(--accent)}
+.tt{border-color:var(--panel-line);color:var(--panel-ink)}
+
+/* 标题：只靠字重与字距，不用符号前缀 */
+.kicker::before,.bench-title::before{content:none!important;display:none!important}
+.kicker,.bench-title{display:block;color:var(--muted);letter-spacing:.18em;font-weight:600}
+.hero-lead{border-top:6px solid var(--accent);background:var(--paper);padding:26px 28px}
+.hero-lead .hl-kick{color:var(--accent-ink);font-weight:700}
+.hero-lead .h-title{color:var(--ink)}
+.hero-lead .h-foot div[style*="color"]{color:var(--accent-ink)!important}
+.hero-side{border-left:1px solid var(--accent);padding-left:24px}
+.hot-mini .hm-num{color:var(--accent-ink);font-weight:800}
+.filterbar{background:var(--bg)}
+.fnav a.active{background:var(--paper);border-color:var(--ink)}
+
+/* 条目流：单列编辑线，按信源等级给一条左侧色标，不做卡片 */
+.item{padding:28px 0 28px 22px;border-bottom:1px solid var(--line);background:transparent}
+.item[class*="item--"]{border-left:2px solid var(--line-strong)!important;background:transparent!important}
+.item.item--official{border-left-color:var(--accent)!important}
+.item.item--media{border-left-color:var(--ink)!important}
+.item.item--rumor{border-left-color:var(--muted)!important}
+.item.item--low{border-left-color:var(--line-strong)!important}
+.item.feature{border-left-width:4px!important;background:var(--paper)!important}
+.item h3{color:var(--ink)}
+.item .desc{color:var(--ink2)}
+.item .price{color:var(--accent-ink);font-weight:700}
+.item .meta .new-badge{background:var(--accent);color:#111111;border:none;color:#111111;font-weight:700;padding:2px 6px}
+.month-h .m{color:var(--ink)}
+.month-h .c{color:var(--accent-ink);font-weight:700}
+
+/* 侧栏与品牌目录：数字和计数用橙，不铺色块 */
+.side .sblock h4{color:var(--muted)}
+.dir-group h3{color:var(--ink)}
+.dir-group h3 .n{color:var(--accent-ink);font-weight:700}
+.dj-chip:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.dir-card .bc-name{color:var(--ink)}
+.dir-card .bc-count{color:var(--accent-ink);font-weight:600}
+
+/* 财报：橙色只标公司段与关键指标 */
+.rep-sec{background:var(--accent);border-color:var(--accent);color:#111111;font-weight:700}
+.rep-card{border-left:3px solid var(--accent)}
+.rep-co,.rep-mv{color:var(--ink)}
+.yoy.up,.bench-fill.y-up{color:#9E3B2F}
+.yoy.down,.bench-fill.y-down{color:#3E6D59}
+.bench-fill.y-up{background:#9E3B2F}
+.bench-fill.y-down{background:#3E6D59}
+
+/* 归档与页脚 */
+.archive .item{padding-left:14px}
+.foot{background:var(--panel);color:var(--panel-muted);border-top:3px solid var(--accent)}
+.foot .fn{color:var(--panel-ink)}
+.foot .next{color:var(--accent)}
+.foot a{color:var(--panel-ink)}
+
+@media(max-width:760px){
+  .hero-side{border-left:none;border-top:1px solid var(--accent);padding:16px 0 0}
+  .item{padding-left:14px}
+}
+
+
+/* ============================================================
+   2026-12-01 18:21 收窄修正：栏宽回到线上口径；品牌改两列；
+   财报去掉公司与证券信息的二次抬头（分组头已完整承载）。
+   ============================================================ */
+.wrap{max-width:1440px;padding:clamp(20px,3vw,44px) clamp(16px,4vw,56px)}
+.mast-inner{max-width:1440px;padding:22px clamp(16px,4vw,56px) 0}
+
+/* 品牌目录：保留文字索引语言，改成两列降低纵向成本 */
+.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);border:none}
+.dir-card{border:none;border-bottom:1px solid var(--line);background:none;padding:14px 0}
+.dir-card .note{max-width:60ch}
+@media(max-width:760px){.brand-grid{grid-template-columns:1fr}}
+
+/* 财报：rep-co-head 已是公司抬头，rep-card 内同名抬头为结构重复 */
+.rep-card .rep-head{display:none!important}
+.rep-card .rep-fy{margin-top:0}
+
+
+/* 2026-12-01 18:25 财报时间轴：正文与彩色导轨之间补足栏内留白 */
+.rep-card{padding:20px 0 20px 24px!important}
+.rep-row{margin-left:0!important;padding:12px 0 12px 21px!important}
+.rep-hl{padding-left:12px}
+
+
+/* 2026-12-01 18:31 条目流：展开按钮与来源行之间补足间距 */
+.item .desc-toggle{margin-top:14px!important}
+
 </style>
 </head>
 <body data-standalone="1">
@@ -333,10 +561,10 @@ body.js .view.active{display:block}
 <div id="progress" aria-hidden="true"></div>
 
 <!-- verify_page 守卫锚点（视觉隐藏，结构与线上一致；缺失会导致 release 阻断） -->
-<div class="subtitle">监控摄影器材中英文行业媒体等，每周五自动巡检更新。数据更新于 <b id="upd2">2026-12-01 13:03</b>。</div>
+<div class="subtitle">监控摄影器材中英文行业媒体等，每周五自动巡检更新。数据更新于 <b id="upd2">2026-12-01 18:35</b>。</div>
 <div class="src-key">⭐ 重点信源：<a href="https://www.dpreview.com/" target="_blank" rel="noopener">DPreview</a> · <a href="https://petapixel.com/" target="_blank" rel="noopener">PetaPixel</a> · <a href="https://lensvid.com/" target="_blank" rel="noopener">LensVid</a>（中英文行业媒体/评测，含视频） · <a href="https://photorumors.com/" target="_blank" rel="noopener">PhotoRumors</a>（传闻/爆料首要信源）</div>
 <div id="pending-banner" hidden role="button" tabindex="0" aria-expanded="false"><b id="pb-n">0</b> 家厂商官网待核实，点此展开查看<div id="pb-body" hidden></div></div>
-<span id="upd" hidden>更新于 2026-12-01 13:03</span>
+<span id="upd" hidden>更新于 2026-12-01 18:35</span>
 
 <header class="masthead">
   <div class="mast-inner">
@@ -383,7 +611,7 @@ body.js .view.active{display:block}
             <a href="https://lensvid.com/" target="_blank" rel="noopener">LensVid</a>
             <a href="https://photorumors.com/" target="_blank" rel="noopener">PhotoRumors</a>
           </div></div>
-          <div class="sblock"><h4>数据快照</h4><div class="snapshot" id="snapshot">数据更新于 <b>2026-12-01 13:03</b><br>窗口内 <b>551</b> 条 · 目录 <b>196</b> 家 · 信源站点 <b>472</b> 个<br>窗口 2026-08 ~ 2026-11（4 个月）</div></div>
+          <div class="sblock"><h4>数据快照</h4><div class="snapshot" id="snapshot">数据更新于 <b>2026-12-01 18:35</b><br>窗口内 <b>551</b> 条 · 目录 <b>196</b> 家 · 信源站点 <b>472</b> 个<br>窗口 2026-08 ~ 2026-11（4 个月）</div></div>
         </div>
       </div>
     </div>
@@ -415,12 +643,12 @@ body.js .view.active{display:block}
 
 <footer class="foot">
   <div class="fn">摄影器材配件新品收集</div>
-  <div>数据更新于 <b id="upd3">2026-12-01 13:03</b> · 每周五自动巡检更新。</div>
+  <div>数据更新于 <b id="upd3">2026-12-01 18:35</b> · 每周五自动巡检更新。</div>
   <div style="margin-top:8px;color:#8fa097">数据每周五自动巡检更新，实时读取 data.js，未添加或改动任何条目。</div>
 </footer>
 
-<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
-const UPDATED = "2026-12-01 13:03";
+<script nonce="AeNK5Bc7SKefgB/RvcExIw==">
+const UPDATED = "2026-12-01 18:35";
 
 const HOT = [
   {
@@ -33825,7 +34053,7 @@ const REPORTS = [
 ];
 
 </script>
-<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
+<script nonce="AeNK5Bc7SKefgB/RvcExIw==">
 // lib/confidence.js — 可信度域名分类与 confidenceOf 计算（浏览器 + node 共用）
 // UMD 风格 IIFE：浏览器加载后给 globalThis 挂 CONF_*/hostOf/confidenceOf；node 端 require 拿 module.exports。
 //
@@ -34149,7 +34377,7 @@ const REPORTS = [
     if (_brandsHosts) return _brandsHosts;
     var list = _brandsInjected;
     if (!list) {
-      // 浏览器端：data.js 以 <script nonce="YewNGfu3qVvyCJZnUqMRZA=="> 先加载，BRANDS_DIR 在该词法环境可见（const 不挂 globalThis）
+      // 浏览器端：data.js 以 <script nonce="AeNK5Bc7SKefgB/RvcExIw=="> 先加载，BRANDS_DIR 在该词法环境可见（const 不挂 globalThis）
       try { if (typeof BRANDS_DIR !== "undefined" && BRANDS_DIR) list = BRANDS_DIR; } catch (e) { list = null; }
       if (!list && typeof globalThis !== "undefined" && globalThis.BRANDS_DIR) list = globalThis.BRANDS_DIR;
     }
@@ -34275,7 +34503,7 @@ const REPORTS = [
 })();
 
 </script>
-<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
+<script nonce="AeNK5Bc7SKefgB/RvcExIw==">
 // lib/fx.js — 财报数值「显示层」换算：原币 → 人民币（data.js 数据不动，仅展示换算）
 //
 // 单一真源：汇率表 + 解析/换算逻辑。index.html（浏览器交互版）与 scripts/build_standalone.js
@@ -34479,7 +34707,7 @@ const REPORTS = [
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
 </script>
-<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
+<script nonce="AeNK5Bc7SKefgB/RvcExIw==">
 (function(){
 document.body.classList.add("js");
 

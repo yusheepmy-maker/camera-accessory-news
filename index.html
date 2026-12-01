@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" id="meta-theme" content="#F2EFE6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-OkOQ6ATikZUNrd+uc30y0g=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
-<script nonce="OkOQ6ATikZUNrd+uc30y0g==">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-YewNGfu3qVvyCJZnUqMRZA=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
 /* WEB-24（2026-11-14）：主题必须在首帧前定。原实现只在文档末尾的内联 IIFE 里调 applyTheme，
    实测 deploy/index.html 中该脚本起始于第 3,191,118 / 3,232,185 字节（98.7%），
    深色偏好用户要等整篇文档解析完才翻转 → 首屏整页浅色闪烁。
    此处提前读同一份 localStorage 键（cam-theme）与系统偏好，只做属性设置，不依赖任何库。
-   必须写成无属性的裸 <script nonce="OkOQ6ATikZUNrd+uc30y0g==">：build_standalone 的 CSP nonce 重写只匹配 <script nonce="OkOQ6ATikZUNrd+uc30y0g==">，
+   必须写成无属性的裸 <script nonce="YewNGfu3qVvyCJZnUqMRZA==">：build_standalone 的 CSP nonce 重写只匹配 <script nonce="YewNGfu3qVvyCJZnUqMRZA==">，
    带属性会被漏加 nonce，随后被 CSP 静默拦下（且构建断言会直接失败）。 */
 (function(){try{
   var t=localStorage.getItem("cam-theme");
@@ -118,12 +118,12 @@ body.js .view.active{display:block}
 .month-h .c{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1em;margin-left:auto}
 .month-h .caret{font-size:11px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:0;border:1px solid var(--line-strong)}
-.item{border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:22px 24px;background:var(--paper);display:flex;flex-direction:column;gap:12px;position:relative;transition:transform .18s ease, box-shadow .18s ease}
+.item{content-visibility:auto;contain-intrinsic-size:auto 260px;border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:22px 24px;background:var(--paper);display:flex;flex-direction:column;gap:12px;position:relative;transition:transform .18s ease, box-shadow .18s ease}
 .item:hover{outline:1px solid var(--ink);background:var(--cream);z-index:2}
-.item.item--official{border-left-color:var(--line-strong)}
-.item.item--media{border-left-color:var(--line-strong)}
-.item.item--rumor{border-left-color:var(--line-strong)}
-.item.item--low{border-left-color:var(--line-strong)}
+.item.item--official{border-left:3px solid var(--accent-ink); /* WEB-05（2026-12-01）：四档互异，浅/深主题均有对比 */}
+.item.item--media{border-left:3px solid var(--ink2); /* WEB-05（2026-12-01）：四档互异，浅/深主题均有对比 */}
+.item.item--rumor{border-left:3px solid var(--muted); /* WEB-05（2026-12-01）：四档互异，浅/深主题均有对比 */}
+.item.item--low{border-left:3px solid var(--line-strong); /* WEB-05（2026-12-01）：四档互异，浅/深主题均有对比 */}
 .desc{font-size:15px;color:var(--charcoal);line-height:1.84;margin:0}
 .desc.long{display:none}
 .item.expanded .desc.long{display:block}
@@ -169,7 +169,7 @@ body.js .view.active{display:block}
 .chan-head{margin:6px 0 24px;border-bottom:2px solid var(--ink);padding-bottom:14px}
 .chan-head h2{font-family:var(--disp);font-size:clamp(24px,3.2vw,38px);font-weight:800;margin:0;color:var(--ink)}
 .up-row{border-top:1px solid var(--line);padding:16px 0}
-.up-row:hover{background:rgba(20,36,31,.03)}
+.up-row:hover{background:var(--accent-soft)}
 .up-row:first-child{border-top:none}
 .up-row h3{font-family:var(--disp);font-size:17px;line-height:1.4;margin:8px 0 7px;font-weight:700}
 .up-row .src{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
@@ -333,10 +333,10 @@ body.js .view.active{display:block}
 <div id="progress" aria-hidden="true"></div>
 
 <!-- verify_page 守卫锚点（视觉隐藏，结构与线上一致；缺失会导致 release 阻断） -->
-<div class="subtitle">监控摄影器材中英文行业媒体等，每周五自动巡检更新。数据更新于 <b id="upd2">2026-12-01 12:40</b>。</div>
+<div class="subtitle">监控摄影器材中英文行业媒体等，每周五自动巡检更新。数据更新于 <b id="upd2">2026-12-01 13:03</b>。</div>
 <div class="src-key">⭐ 重点信源：<a href="https://www.dpreview.com/" target="_blank" rel="noopener">DPreview</a> · <a href="https://petapixel.com/" target="_blank" rel="noopener">PetaPixel</a> · <a href="https://lensvid.com/" target="_blank" rel="noopener">LensVid</a>（中英文行业媒体/评测，含视频） · <a href="https://photorumors.com/" target="_blank" rel="noopener">PhotoRumors</a>（传闻/爆料首要信源）</div>
 <div id="pending-banner" hidden role="button" tabindex="0" aria-expanded="false"><b id="pb-n">0</b> 家厂商官网待核实，点此展开查看<div id="pb-body" hidden></div></div>
-<span id="upd" hidden>更新于 2026-12-01 12:40</span>
+<span id="upd" hidden>更新于 2026-12-01 13:03</span>
 
 <header class="masthead">
   <div class="mast-inner">
@@ -383,7 +383,7 @@ body.js .view.active{display:block}
             <a href="https://lensvid.com/" target="_blank" rel="noopener">LensVid</a>
             <a href="https://photorumors.com/" target="_blank" rel="noopener">PhotoRumors</a>
           </div></div>
-          <div class="sblock"><h4>数据快照</h4><div class="snapshot" id="snapshot">数据更新于 <b>2026-12-01 12:40</b><br>窗口内 <b>551</b> 条 · 目录 <b>196</b> 家 · 信源站点 <b>472</b> 个<br>窗口 2026-08 ~ 2026-11（4 个月）</div></div>
+          <div class="sblock"><h4>数据快照</h4><div class="snapshot" id="snapshot">数据更新于 <b>2026-12-01 13:03</b><br>窗口内 <b>551</b> 条 · 目录 <b>196</b> 家 · 信源站点 <b>472</b> 个<br>窗口 2026-08 ~ 2026-11（4 个月）</div></div>
         </div>
       </div>
     </div>
@@ -415,12 +415,12 @@ body.js .view.active{display:block}
 
 <footer class="foot">
   <div class="fn">摄影器材配件新品收集</div>
-  <div>数据更新于 <b id="upd3">2026-12-01 12:40</b> · 每周五自动巡检更新。</div>
+  <div>数据更新于 <b id="upd3">2026-12-01 13:03</b> · 每周五自动巡检更新。</div>
   <div style="margin-top:8px;color:#8fa097">数据每周五自动巡检更新，实时读取 data.js，未添加或改动任何条目。</div>
 </footer>
 
-<script nonce="OkOQ6ATikZUNrd+uc30y0g==">
-const UPDATED = "2026-12-01 12:40";
+<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
+const UPDATED = "2026-12-01 13:03";
 
 const HOT = [
   {
@@ -33825,7 +33825,7 @@ const REPORTS = [
 ];
 
 </script>
-<script nonce="OkOQ6ATikZUNrd+uc30y0g==">
+<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
 // lib/confidence.js — 可信度域名分类与 confidenceOf 计算（浏览器 + node 共用）
 // UMD 风格 IIFE：浏览器加载后给 globalThis 挂 CONF_*/hostOf/confidenceOf；node 端 require 拿 module.exports。
 //
@@ -34149,7 +34149,7 @@ const REPORTS = [
     if (_brandsHosts) return _brandsHosts;
     var list = _brandsInjected;
     if (!list) {
-      // 浏览器端：data.js 以 <script nonce="OkOQ6ATikZUNrd+uc30y0g=="> 先加载，BRANDS_DIR 在该词法环境可见（const 不挂 globalThis）
+      // 浏览器端：data.js 以 <script nonce="YewNGfu3qVvyCJZnUqMRZA=="> 先加载，BRANDS_DIR 在该词法环境可见（const 不挂 globalThis）
       try { if (typeof BRANDS_DIR !== "undefined" && BRANDS_DIR) list = BRANDS_DIR; } catch (e) { list = null; }
       if (!list && typeof globalThis !== "undefined" && globalThis.BRANDS_DIR) list = globalThis.BRANDS_DIR;
     }
@@ -34275,7 +34275,7 @@ const REPORTS = [
 })();
 
 </script>
-<script nonce="OkOQ6ATikZUNrd+uc30y0g==">
+<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
 // lib/fx.js — 财报数值「显示层」换算：原币 → 人民币（data.js 数据不动，仅展示换算）
 //
 // 单一真源：汇率表 + 解析/换算逻辑。index.html（浏览器交互版）与 scripts/build_standalone.js
@@ -34479,7 +34479,7 @@ const REPORTS = [
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
 </script>
-<script nonce="OkOQ6ATikZUNrd+uc30y0g==">
+<script nonce="YewNGfu3qVvyCJZnUqMRZA==">
 (function(){
 document.body.classList.add("js");
 
@@ -34544,7 +34544,9 @@ function inWindow(it){return !!_win.win[monthKeyOf(it)];}
 
 /* 即将发布：按"今天"动态筛（tease ±30 天 / announce 未来 30 天或 eta 当月·下月） */
 function computeUpcoming(){
-  var now=new Date(),out=[];
+  // WEB-01（2026-12-01）：基准日取数据更新日 U0，避免构建日/运行日漂移导致
+  // 预渲染与客户端「即将发布」条数不一致。无 U0 时退回系统日期。
+  var now=(function(){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(U0||"");return m?new Date(+m[1],+m[2]-1,+m[3]):new Date();})(),out=[];
   D0.forEach(function(it){
     if(it.type!=="tease"&&it.type!=="announce")return;
     var dm=/^(\d{4})-(\d{2})-(\d{2})/.exec(it.date||"");if(!dm)return;
@@ -34732,8 +34734,20 @@ function renderUpcomingView(){
 /* brandCount：下拉筛选用——必须与 renderFeed 的可见口径一致（近 WINDOW_MONTHS 个月窗口），
    否则下拉显示「有 N 条」而选中后列表为空（WEB-23：185 品牌中 27 个点开即空）。
    brandTotal：厂商目录卡片与品牌详情用——保持全历史口径，语义与「该品牌库内共 N 条」一致。 */
-function brandCount(name){return D0.filter(function(d){return inWindow(d)&&normBrand(d.brand)===normBrand(name);}).length;}
-function brandTotal(name){return D0.filter(function(d){return normBrand(d.brand)===normBrand(name);}).length;}
+var _brandTablesCache=null;
+/* WEB-03（2026-12-01）：两处计数同源，D0 单遍预聚合；下拉取窗口内、目录卡取全历史。 */
+function _brandTables(){
+  if(_brandTablesCache)return _brandTablesCache;
+  var c={},t={};
+  D0.forEach(function(d){
+    var k=normBrand(d.brand);
+    t[k]=(t[k]||0)+1;
+    if(inWindow(d))c[k]=(c[k]||0)+1;
+  });
+  return (_brandTablesCache={c:c,t:t});
+}
+function brandCount(name){return _brandTables().c[normBrand(name)]||0;}
+function brandTotal(name){return _brandTables().t[normBrand(name)]||0;}
 function socialHtml(b){
   var s=b.social||{};
   var map=[["ins","Instagram"],["yt","YouTube"],["x","X"],["fb","Facebook"],["tiktok","TikTok"],["weibo","微博"],["xiaohongshu","小红书"],["bilibili","B站"]];
@@ -34952,11 +34966,13 @@ var _viewRendered={},_viewDirty={};
 function ensureViewRendered(name){
   if(name!=="archive"&&name!=="reports")return;
   if(_viewRendered[name]&&!_viewDirty[name])return;
-  _viewRendered[name]=true;_viewDirty[name]=false;
-  try{ if(name==="archive")renderArchive(); else renderReports(); }
+  try{ if(name==="archive")renderArchive(); else renderReports();
+    // WEB-02（2026-12-01）：成功位必须在渲染之后——异常时保持未渲染，下次进入才重试。
+    _viewRendered[name]=true;_viewDirty[name]=false;
+  }
   catch(e){console.error("[view] "+name+" 渲染失败：",e);}
 }
-function showView(name){
+function showView(name,moveFocus){
   if(VIEWS.indexOf(name)<0)name="home";
   ensureViewRendered(name);
   VIEWS.forEach(function(n){var el=document.getElementById("view-"+n);if(el)el.classList.toggle("active",n===name);});
@@ -34970,8 +34986,10 @@ function showView(name){
   de.style.scrollBehavior="auto";
   window.scrollTo(0,0);
   de.style.scrollBehavior=prevSB;
+  // WEB-07（2026-12-01）：仅哈希切视图时把焦点交给主内容区，首屏不抢焦点。
+  if(moveFocus){var mn=document.getElementById("main");if(mn){mn.setAttribute("tabindex","-1");mn.focus({preventScroll:true});}}
 }
-function route(){
+function route(fromHash){
   var h=(location.hash||"").replace(/^#\/?/,"");
   // WEB-19（2026-10-19）：站内锚点交还浏览器原生滚动。#m-YYYY-MM / #a-YYYY-MM 是文档内锚点，
   // 一旦进入 showView 会被兜底成 home 并 scrollTo(0,0)，把点时间索引的用户弹回页首。
@@ -34980,11 +34998,11 @@ function route(){
   var parts=h.split("/").filter(Boolean);
   var view=parts[0]||"home";
   if(view==="brand")renderBrand(parts[1]);
-  showView(view);
+  showView(view,fromHash);
 }
 // WEB-04（2026-10-17）：地址栏手改畸形哈希（如 #/brand/%）会让 decodeURIComponent 抛 URIError，
 // renderBrand 中断且 showView 不执行。首屏 route() 在 renderAll 的 try/catch 内，动态 hashchange 此前无兜底。
-window.addEventListener("hashchange",function(){try{route();}catch(e){console.error(e);showView("home");}});
+window.addEventListener("hashchange",function(){try{route();}catch(e){console.error(e);showView("home",true);}});
 
 /* ============ 事件 ============ */
 document.addEventListener("click",function(e){

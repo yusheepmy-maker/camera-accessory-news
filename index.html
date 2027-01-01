@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" id="meta-theme" content="#FAFAF7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-ugktM2PL8r3Wll6NSPHDPw=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'">
-<script nonce="ugktM2PL8r3Wll6NSPHDPw==">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-n+nElwCkS/Xq/tLnQJafPw=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script nonce="n+nElwCkS/Xq/tLnQJafPw==">
 /* WEB-24（2026-11-14）：主题必须在首帧前定。原实现只在文档末尾的内联 IIFE 里调 applyTheme，
    实测 deploy/index.html 中该脚本起始于第 3,191,118 / 3,232,185 字节（98.7%），
    深色偏好用户要等整篇文档解析完才翻转 → 首屏整页浅色闪烁。
    此处提前读同一份 localStorage 键（cam-theme）与系统偏好，只做属性设置，不依赖任何库。
-   必须写成无属性的裸 <script nonce="ugktM2PL8r3Wll6NSPHDPw==">：build_standalone 的 CSP nonce 重写只匹配 <script nonce="ugktM2PL8r3Wll6NSPHDPw==">，
+   必须写成无属性的裸 <script nonce="n+nElwCkS/Xq/tLnQJafPw==">：build_standalone 的 CSP nonce 重写只匹配 <script nonce="n+nElwCkS/Xq/tLnQJafPw==">，
    带属性会被漏加 nonce，随后被 CSP 静默拦下（且构建断言会直接失败）。 */
 (function(){try{
   var t=localStorage.getItem("cam-theme");
@@ -540,10 +540,10 @@ body{color:var(--charcoal)}
 <div id="progress" aria-hidden="true"></div>
 
 <!-- verify_page 守卫锚点（视觉隐藏，结构与线上一致；缺失会导致 release 阻断） -->
-<div class="subtitle">监控摄影器材中英文行业媒体等，每周五自动巡检更新。数据更新于 <b id="upd2">2027-01-01 03:24</b>。</div>
+<div class="subtitle">监控摄影器材中英文行业媒体等，每周五自动巡检更新。数据更新于 <b id="upd2">2027-01-01 10:05</b>。</div>
 <div class="src-key">⭐ 重点信源：<a href="https://www.dpreview.com/" target="_blank" rel="noopener">DPreview</a> · <a href="https://petapixel.com/" target="_blank" rel="noopener">PetaPixel</a> · <a href="https://lensvid.com/" target="_blank" rel="noopener">LensVid</a>（中英文行业媒体/评测，含视频） · <a href="https://photorumors.com/" target="_blank" rel="noopener">PhotoRumors</a>（传闻/爆料首要信源）</div>
 <div id="pending-banner" hidden role="button" tabindex="0" aria-expanded="false"><b id="pb-n">0</b> 家厂商官网待核实，点此展开查看<div id="pb-body" hidden></div></div>
-<span id="upd" hidden>更新于 2027-01-01 03:24</span>
+<span id="upd" hidden>更新于 2027-01-01 10:05</span>
 
 <header class="masthead">
   <div class="mast-inner">
@@ -590,7 +590,7 @@ body{color:var(--charcoal)}
             <a href="https://lensvid.com/" target="_blank" rel="noopener">LensVid</a>
             <a href="https://photorumors.com/" target="_blank" rel="noopener">PhotoRumors</a>
           </div></div>
-          <div class="sblock"><h4>数据快照</h4><div class="snapshot" id="snapshot">数据更新于 <b>2027-01-01 03:24</b><br>窗口内 <b>545</b> 条 · 目录 <b>222</b> 家 · 信源站点 <b>539</b> 个<br>窗口 2026-09 ~ 2026-12（4 个月）</div></div>
+          <div class="sblock"><h4>数据快照</h4><div class="snapshot" id="snapshot">数据更新于 <b>2027-01-01 10:05</b><br>窗口内 <b>545</b> 条 · 目录 <b>222</b> 家 · 信源站点 <b>539</b> 个<br>窗口 2026-09 ~ 2026-12（4 个月）</div></div>
         </div>
       </div>
     </div>
@@ -622,12 +622,12 @@ body{color:var(--charcoal)}
 
 <footer class="foot">
   <div class="fn">摄影器材配件新品收集</div>
-  <div>数据更新于 <b id="upd3">2027-01-01 03:24</b> · 每周五自动巡检更新。</div>
+  <div>数据更新于 <b id="upd3">2027-01-01 10:05</b> · 每周五自动巡检更新。</div>
   <div style="margin-top:8px;color:#8fa097">数据每周五自动巡检更新，实时读取 data.js，未添加或改动任何条目。</div>
 </footer>
 
-<script nonce="ugktM2PL8r3Wll6NSPHDPw==">
-const UPDATED = "2027-01-01 03:24";
+<script nonce="n+nElwCkS/Xq/tLnQJafPw==">
+const UPDATED = "2027-01-01 10:05";
 
 const HOT = [
   {
@@ -654,8 +654,8 @@ const HOT = [
     "confidence": 85,
     "stage": "presale",
     "source": {
-      "name": "中关村在线：小米首款无线领夹麦发布（12-30）",
-      "url": "https://news.zol.com.cn/12904187.html"
+      "name": "新浪财经：小米首款无线领夹麦克风发布：169元起，最高400米传输（12-30）",
+      "url": "https://t.cj.sina.com.cn/articles/view/7879995964/1d5af323c06801b85u"
     },
     "buy": {
       "name": "京东搜索：小米无线领夹麦克风",
@@ -39324,7 +39324,7 @@ const REPORTS = [
 ];
 
 </script>
-<script nonce="ugktM2PL8r3Wll6NSPHDPw==">
+<script nonce="n+nElwCkS/Xq/tLnQJafPw==">
 // lib/confidence.js — 可信度域名分类与 confidenceOf 计算（浏览器 + node 共用）
 // UMD 风格 IIFE：浏览器加载后给 globalThis 挂 CONF_*/hostOf/confidenceOf；node 端 require 拿 module.exports。
 //
@@ -39674,7 +39674,7 @@ const REPORTS = [
     if (_brandsHosts) return _brandsHosts;
     var list = _brandsInjected;
     if (!list) {
-      // 浏览器端：data.js 以 <script nonce="ugktM2PL8r3Wll6NSPHDPw=="> 先加载，BRANDS_DIR 在该词法环境可见（const 不挂 globalThis）
+      // 浏览器端：data.js 以 <script nonce="n+nElwCkS/Xq/tLnQJafPw=="> 先加载，BRANDS_DIR 在该词法环境可见（const 不挂 globalThis）
       try { if (typeof BRANDS_DIR !== "undefined" && BRANDS_DIR) list = BRANDS_DIR; } catch (e) { list = null; }
       if (!list && typeof globalThis !== "undefined" && globalThis.BRANDS_DIR) list = globalThis.BRANDS_DIR;
     }
@@ -39800,7 +39800,7 @@ const REPORTS = [
 })();
 
 </script>
-<script nonce="ugktM2PL8r3Wll6NSPHDPw==">
+<script nonce="n+nElwCkS/Xq/tLnQJafPw==">
 // lib/fx.js — 财报数值「显示层」换算：原币 → 人民币（data.js 数据不动，仅展示换算）
 //
 // 单一真源：汇率表 + 解析/换算逻辑。index.html（浏览器交互版）与 scripts/build_standalone.js
@@ -40004,7 +40004,7 @@ const REPORTS = [
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
 </script>
-<script nonce="ugktM2PL8r3Wll6NSPHDPw==">
+<script nonce="n+nElwCkS/Xq/tLnQJafPw==">
 (function(){
 document.body.classList.add("js");
 
